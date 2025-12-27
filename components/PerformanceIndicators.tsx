@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import { UserProfile, ChatMessage } from '../types';
 import { geminiService } from '../services/geminiService';
@@ -61,6 +60,13 @@ const PerformanceIndicators: React.FC<{ userProfile: UserProfile | null }> = ({ 
     return { __html: html };
   };
 
+  const getFullLog = () => {
+    return messages
+      .filter(m => m.text !== '...')
+      .map(m => `${m.role === 'user' ? 'OFFICER' : 'KPI ASSISTANT'}: ${m.text}`)
+      .join('\n\n---\n\n');
+  };
+
   return (
     <div className="h-full flex flex-col gap-6">
       {messages.length === 0 ? (
@@ -104,6 +110,16 @@ const PerformanceIndicators: React.FC<{ userProfile: UserProfile | null }> = ({ 
                 </div>
               </div>
             ))}
+
+            {!loading && messages.length > 1 && (
+              <div className="mt-10 p-6 bg-blue-50/50 rounded-3xl border border-dashed border-blue-200 text-center">
+                <h4 className="text-[10px] font-black text-blue-400 uppercase tracking-[0.2em] mb-3">Export Complete KPI Set</h4>
+                <div className="flex justify-center">
+                  <ActionButtons text={getFullLog()} subject="Public Service Performance Indicators (KPIs)" />
+                </div>
+              </div>
+            )}
+            
             <div ref={messagesEndRef} />
           </div>
 

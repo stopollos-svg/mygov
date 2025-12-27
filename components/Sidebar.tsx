@@ -1,4 +1,6 @@
+
 import React from 'react';
+import Logo from './Logo';
 
 interface SidebarProps {
   activeTab: 'guide' | 'kpi' | 'roadmap' | 'contacts';
@@ -18,10 +20,10 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
       {/* DESKTOP SIDEBAR: Vertical, fixed left */}
       <div className="hidden lg:flex w-72 bg-slate-900 h-screen flex-col text-slate-300 fixed left-0 top-0 shadow-2xl z-50 transition-transform">
         <div className="p-8">
-          <h1 className="text-3xl font-black text-white flex items-center gap-2 tracking-tighter italic">
-            <span className="text-yellow-400">aSK</span>GOV
-          </h1>
-          <p className="text-[10px] text-slate-500 mt-2 uppercase tracking-[0.2em] font-black leading-tight">
+          <div className="flex justify-center -ml-4">
+             <Logo theme="dark" size="md" />
+          </div>
+          <p className="text-[10px] text-slate-500 mt-4 uppercase tracking-[0.2em] font-black leading-tight text-center">
             Uganda Civil Servant<br/>Support System
           </p>
         </div>
@@ -33,7 +35,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
               onClick={() => setActiveTab(item.id as any)}
               className={`w-full text-left px-5 py-4 flex items-center gap-4 transition-all rounded-xl ${
                 activeTab === item.id 
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/20 scale-[1.02]' 
+                  ? 'bg-red-600 text-white shadow-lg shadow-red-900/20 scale-[1.02]' 
                   : 'hover:bg-slate-800 hover:text-white text-slate-400'
               }`}
             >

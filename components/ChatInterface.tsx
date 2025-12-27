@@ -63,6 +63,13 @@ const ChatInterface: React.FC<{ userProfile: UserProfile | null, setUserProfile:
     }
   };
 
+  const getFullLog = () => {
+    return messages
+      .filter(m => m.text !== '...')
+      .map(m => `${m.role === 'user' ? 'OFFICER' : 'ADVISOR'}: ${m.text}`)
+      .join('\n\n---\n\n');
+  };
+
   return (
     <div className="flex flex-col h-full bg-white rounded-2xl lg:rounded-xl shadow-sm border border-slate-200 overflow-hidden relative">
       <div className="bg-slate-50 p-3 lg:p-4 border-b border-slate-200 flex justify-between items-center shrink-0">
@@ -111,6 +118,16 @@ const ChatInterface: React.FC<{ userProfile: UserProfile | null, setUserProfile:
             </div>
           </div>
         )}
+
+        {messages.length > 2 && !isLoading && (
+          <div className="mt-8 p-4 bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-center">
+            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Share Full Conversation Log</h4>
+            <div className="flex justify-center">
+               <ActionButtons text={getFullLog()} subject="Public Service Advisory Session Log" />
+            </div>
+          </div>
+        )}
+
         <div ref={messagesEndRef} />
       </div>
 

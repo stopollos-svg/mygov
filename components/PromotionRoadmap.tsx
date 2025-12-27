@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import { UserProfile, ChatMessage } from '../types';
 import { geminiService } from '../services/geminiService';
@@ -61,6 +60,13 @@ const PromotionRoadmap: React.FC<{ userProfile: UserProfile | null }> = ({ userP
     return { __html: html };
   };
 
+  const getFullLog = () => {
+    return messages
+      .filter(m => m.text !== '...')
+      .map(m => `${m.role === 'user' ? 'OFFICER' : 'ROADMAP PLANNER'}: ${m.text}`)
+      .join('\n\n---\n\n');
+  };
+
   return (
     <div className="h-full flex flex-col gap-6">
       {messages.length === 0 ? (
@@ -104,6 +110,16 @@ const PromotionRoadmap: React.FC<{ userProfile: UserProfile | null }> = ({ userP
                 </div>
               </div>
             ))}
+
+            {!loading && messages.length > 1 && (
+              <div className="mt-10 p-6 bg-slate-900 rounded-3xl border border-white/10 text-center">
+                <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-3">Share Complete Career Roadmap</h4>
+                <div className="flex justify-center">
+                   <ActionButtons text={getFullLog()} subject="Official Public Service Career Roadmap" />
+                </div>
+              </div>
+            )}
+
             <div ref={messagesEndRef} />
           </div>
 

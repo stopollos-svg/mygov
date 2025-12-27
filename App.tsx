@@ -1,9 +1,11 @@
+
 import React, { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import ChatInterface from './components/ChatInterface';
 import PerformanceIndicators from './components/PerformanceIndicators';
 import PromotionRoadmap from './components/PromotionRoadmap';
 import ContactOffice from './components/ContactOffice';
+import Logo from './components/Logo';
 import { UserProfile } from './types';
 import { JOB_DESCRIPTIONS } from './constants';
 
@@ -69,11 +71,9 @@ const App: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center h-screen w-full bg-white px-6 font-sans">
         <div className="w-full max-w-md space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="text-center space-y-4">
-            <h1 className="text-5xl font-black text-slate-900 tracking-tighter italic">
-              <span className="text-blue-600">aSK</span>GOV
-            </h1>
-            <div className="h-1 w-12 bg-blue-600 mx-auto rounded-full"></div>
+          <div className="flex flex-col items-center text-center space-y-6">
+            <Logo size="lg" />
+            <div className="h-1 w-12 bg-red-600 rounded-full"></div>
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
               Uganda Public Service Portal
             </p>
@@ -90,13 +90,13 @@ const App: React.FC = () => {
                 value={loginInput}
                 onChange={(e) => setLoginInput(e.target.value)}
                 placeholder="e.g. IT Officer, Nurse, Driver..."
-                className="w-full bg-slate-50 border-b-2 border-slate-200 focus:border-blue-600 py-4 text-center text-xl font-bold text-slate-800 focus:outline-none transition-all placeholder:text-slate-200"
+                className="w-full bg-slate-50 border-b-2 border-slate-200 focus:border-yellow-500 py-4 text-center text-xl font-bold text-slate-800 focus:outline-none transition-all placeholder:text-slate-200"
               />
             </div>
 
             <button 
               type="submit"
-              className="w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-blue-600 transition-colors"
+              className="w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 hover:text-red-600 transition-colors"
             >
               Press Enter to Begin ➔
             </button>
@@ -113,18 +113,16 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex h-screen w-full bg-[#f8fafc] overflow-hidden font-sans selection:bg-blue-100 selection:text-blue-900">
+    <div className="flex h-screen w-full bg-[#f8fafc] overflow-hidden font-sans selection:bg-red-50 selection:text-red-900">
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
       
       <main className="flex-1 flex flex-col h-full lg:ml-72 relative overflow-hidden pb-20 lg:pb-0">
         <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 h-16 lg:h-20 flex items-center justify-between px-4 lg:px-10 z-20 shrink-0">
           <div className="flex items-center gap-3 lg:gap-6">
             <div className="lg:hidden">
-               <h1 className="text-xl font-black text-slate-900 flex items-center gap-1 tracking-tighter italic">
-                <span className="text-blue-600">aSK</span>GOV
-              </h1>
+               <Logo size="sm" />
             </div>
-            <div className="hidden lg:block w-1 h-8 bg-blue-600 rounded-full"></div>
+            <div className="hidden lg:block w-1 h-8 bg-red-600 rounded-full"></div>
             <h2 className="text-sm lg:text-xl font-black text-slate-900 uppercase tracking-tighter italic truncate">
               {getHeaderTitle()}
             </h2>
@@ -136,8 +134,8 @@ const App: React.FC = () => {
                 {userProfile.jobTitle}
               </span>
               <div className="flex items-center justify-end gap-1 lg:gap-2">
-                <span className="w-1 lg:w-1.5 h-1 lg:h-1.5 rounded-full bg-blue-500"></span>
-                <span className="text-[8px] lg:text-[10px] text-blue-600 font-black uppercase tracking-widest">
+                <span className="w-1 lg:w-1.5 h-1 lg:h-1.5 rounded-full bg-red-500"></span>
+                <span className="text-[8px] lg:text-[10px] text-red-600 font-black uppercase tracking-widest">
                   Scale {userProfile.salaryScale}
                 </span>
               </div>
@@ -163,7 +161,7 @@ const App: React.FC = () => {
             <span>Latency: 24ms</span>
           </div>
           <div className="flex gap-4 items-center">
-            <span className="text-blue-500 italic">Secure</span>
+            <span className="text-red-500 italic">Secure</span>
             <div className="w-1 h-1 bg-slate-300 rounded-full"></div>
             <span>© 2024 AskGov UG</span>
           </div>
